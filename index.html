@@ -375,7 +375,7 @@ function rankOf(v, t) {
       <h2 class="qtitle">${esc(q.q)}</h2>
       <div class="opts">${q.o.map((o, k) =>
         `<button class="opt${sel === o[1] ? ' sel' : ''}" data-act="pick" data-v="${o[1]}"><span class="mk">${mk[k]}</span><span>${esc(o[0])}</span></button>`).join('')}</div>
-      <div class="qnav"><button class="link" data-act="back">← 이전</button></div>
+      <div class="qnav"><button class="link" data-act="back">← 이전</button><button class="link" data-act="home">⌂ 처음으로</button></div>
     </main>`;
   }
 
@@ -405,6 +405,7 @@ function rankOf(v, t) {
         ${hasSecond ? `<div class="cr ${tc(p2)}"><img src="${CHAR_IMG[ORDER[p2]]}" alt=""><small>2순위</small><strong>${bean(p2)}</strong><small>${T2.proc}</small><span>${T2.coffee}</span></div>` : ''}
       </div>
       <p class="small">마지막 선택은 직접 맛본 내가 정해요. 결과와 다른 커피가 더 마음에 들어도 좋아요.</p></section>
+      <button class="btn" data-act="home" style="margin-top:8px">⌂ 처음으로 (다음 사람 시작)</button>
       <div class="foot"><button class="link" data-act="retake">다시 해 보기</button><button class="link" data-act="goHost">진행자 화면</button></div>
     </main>`;
   }
@@ -450,6 +451,7 @@ function rankOf(v, t) {
         break;
       }
       case 'back': P.step = Math.max(-1, P.step - 1); saveP(); drawMe(); window.scrollTo(0, 0); break;
+      case 'home': P.answers = []; P.step = -1; saveP(); drawMe(); window.scrollTo(0, 0); break;
       case 'retake': P.answers = []; P.step = 0; saveP(); drawMe(); window.scrollTo(0, 0); break;
       case 'goHost': location.hash = 'host'; break;
       case 'goMe': location.hash = ''; if (view !== 'me') route(); break;
